@@ -59,6 +59,7 @@ return {
       { '<leader>gh', '<cmd>DiffviewFileHistory %<cr>', desc = 'View file commit history' },
     },
     opts = {
+      enhanced_diff_hl = true,
       view = {
         merge_tool = {
           layout = 'diff3_mixed',
