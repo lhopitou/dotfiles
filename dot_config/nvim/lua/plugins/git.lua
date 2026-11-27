@@ -55,8 +55,7 @@ return {
   {
     'dlyongemallo/diffview-plus.nvim',
     keys = {
-      { '<leader>gd', '<cmd>DiffviewOpen -uno -- %<cr>', desc = 'Diff current file' },
-      { '<leader>gD', '<cmd>DiffviewOpen<cr>', desc = 'Diff directory' },
+      { '<leader>gd', '<cmd>DiffviewOpen<cr>', desc = 'Diff directory' },
       { '<leader>gh', '<cmd>DiffviewFileHistory %<cr>', desc = 'View file commit history' },
     },
     opts = {
@@ -91,7 +90,12 @@ return {
     },
     cmd = 'Neogit',
     keys = {
-      { '<leader>gg', '<cmd>Neogit<cr>', desc = 'Neogit' },
+      { '<leader>gg', '<cmd>Neogit<cr>', desc = 'Neogit status' },
+      { '<leader>gc', '<cmd>Neogit commit<cr>', desc = 'Neogit commit' },
+      { '<leader>gf', '<cmd>Neogit fetch<cr>', desc = 'Neogit fetch' },
+      { '<leader>gp', '<cmd>Neogit pull<cr>', desc = 'Neogit pull' },
+      { '<leader>gP', '<cmd>Neogit push<cr>', desc = 'Neogit push' },
+      { '<leader>gl', '<cmd>Neogit log<cr>', desc = 'Neogit log' },
     },
     opts = {
       graph_style = 'kitty',

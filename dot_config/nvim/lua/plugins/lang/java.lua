@@ -2,7 +2,15 @@ return {
   {
     'mason-org/mason.nvim',
     opts = {
-      ensure_installed = { 'jdtls', 'java-debug-adapter', 'vscode-spring-boot-tools' },
+      ensure_installed = { 'jdtls', 'java-debug-adapter', 'vscode-spring-boot-tools', 'google-java-format' },
+    },
+  },
+  {
+    'stevearc/conform.nvim',
+    opts = {
+      formatters_by_ft = {
+        java = { 'google-java-format' },
+      },
     },
   },
   {
