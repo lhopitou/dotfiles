@@ -1,0 +1,17 @@
+layout {
+  default_tab_template {
+    children
+    pane size=1 borderless=true {
+        plugin location="compact-bar"
+    }
+  }
+  tab name="editor" {
+    pane {
+      name "neovim"
+      command "nvim"
+    }
+  }
+  tab name="main-agent" {
+    pane command="pi"
+  }
+}
