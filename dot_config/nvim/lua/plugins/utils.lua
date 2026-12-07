@@ -1,3 +1,16 @@
+local animate_scroll = function(before, after, mode)
+  local execute = function(action)
+    if type(action) == 'function' then
+      action()
+    elseif type(action) == 'string' then
+      vim.api.nvim_feedkeys(vim.keycode(action), mode or 'n', false)
+    end
+  end
+  local animate = require 'mini.animate'
+  execute(before)
+  animate.execute_after('scroll', function() execute(after) end)
+end
+
 ---@module 'lazy'
 ---@type LazySpec
 return {
@@ -60,6 +73,15 @@ return {
         },
         on_reposition = cmdline.adapters.blink,
       }
+    end,
+  },
+  {
+    'yorickpeterse/nvim-jump',
+    event = 'VeryLazy',
+    opts = {},
+    config = function(_, opts)
+      require('jump').setup(opts)
+      vim.keymap.set({ 'n', 'x', 'o' }, 's', function() animate_scroll(require('jump').start, 'zz') end, { desc = 'Jump to keyword' })
     end,
   },
 }
