@@ -175,7 +175,11 @@ end
 -- Add ** to the path for expansion in :find
 vim.opt.path:append '**'
 
-require('vim._core.ui2').enable()
+require('vim._core.ui2').enable {
+  msg = {
+    targets = 'msg',
+  },
+}
 
 vim.o.winborder = 'rounded'
 
@@ -183,9 +187,6 @@ vim.opt.swapfile = false
 
 -- Diagnostics
 vim.diagnostic.config {
-  jump = {
-    float = true,
-  },
   severity_sort = true,
   signs = {
     numhl = {

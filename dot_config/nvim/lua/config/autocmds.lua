@@ -1,6 +1,8 @@
 local function augroup(name) return vim.api.nvim_create_augroup('User_' .. name, { clear = true }) end
 
-vim.api.nvim_create_autocmd('FileType', {
+local autocmd = vim.api.nvim_create_autocmd
+
+autocmd('FileType', {
   group = augroup 'treesitter_attach',
   callback = function(event)
     -- make sure nvim-treesitter is loaded
@@ -29,7 +31,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
-vim.api.nvim_create_autocmd('LspAttach', {
+autocmd('LspAttach', {
   group = augroup 'lsp_attach',
   callback = function(event)
     local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -83,18 +85,17 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-vim.api.nvim_create_autocmd('TextYankPost', {
+autocmd('TextYankPost', {
   group = augroup 'highlight_yank',
-  callback = function()
-    if vim.fn.has 'nvim-0.13' == 1 then
-      vim.hl.hl_op()
-    else
-      (vim.hl or vim.highlight).on_yank()
-    end
-  end,
+  callback = function() vim.hl.hl_op() end,
 })
 
-vim.api.nvim_create_autocmd('BufReadPost', {
+autocmd('TextPutPost', {
+  group = augroup 'highlight_put',
+  callback = function() vim.hl.hl_op() end,
+})
+
+autocmd('BufReadPost', {
   group = augroup 'last_buf_location',
   callback = function()
     if vim.o.diff then return end
@@ -106,7 +107,7 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
+autocmd('FileType', {
   group = augroup 'wrap_spell',
   pattern = { 'text', 'plaintex', 'typst', 'gitcommit', 'markdown' },
   callback = function()
@@ -115,7 +116,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
+autocmd('FileType', {
   group = augroup 'close_with_q',
   pattern = { 'gitsigns-blame', 'help', 'qf', 'grug-far', 'git', 'checkhealth' },
   callback = function(event)
@@ -133,7 +134,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
+autocmd('FileType', {
   group = augroup 'vertical_help',
   pattern = { 'help' },
   callback = function() vim.cmd 'wincmd L' end,

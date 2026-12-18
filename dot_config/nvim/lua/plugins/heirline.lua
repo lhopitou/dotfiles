@@ -270,11 +270,13 @@ local Opts = function()
     update = {
       'BufEnter',
       'BufFilePost',
-      'BufModifiedSet',
       'DirChanged',
       'LspAttach',
       'LspDetach',
-      callback = vim.schedule_wrap(function() vim.cmd 'redrawstatus' end),
+      'OptionSet',
+      callback = vim.schedule_wrap(function(_, args)
+        if args.event ~= 'OptionSet' or (args.event == 'OptionSet' and args.match == 'modified') then vim.cmd 'redrawstatus' end
+      end),
     },
   }
 
